@@ -226,6 +226,7 @@ googledrive::drive_mkdir(name = "mapas_3d",
 
 purrr::map(
   list.files(path = "./mapas_3d/",
+             pattern = ".html$",
              full.names = TRUE),
   \(arquivo){
 
