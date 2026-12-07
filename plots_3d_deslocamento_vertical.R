@@ -160,3 +160,35 @@ purrr::imap(
 
     },
   .progress = TRUE)
+
+## Mapas interativos por indivíduo ----
+
+### Criar mapas intrativos ----
+
+plot_3d_inds <- purrr::map(
+  mov_sf_linhas$ID |> unique(),
+  \(id){
+
+    mov_sf_linhas |>
+      dplyr::filter(ID == id) |>
+      sf::st_coordinates() |>
+      tibble::as_tibble() |>
+      dplyr::left_join(mov_sf_linhas |>
+                         dplyr::filter(ID == id) |>
+                         sf::st_drop_geometry() |>
+                         tibble::rowid_to_column(var = "L1"),
+                       by = "L1") |>
+      plotly::plot_ly(x = ~X, y = ~Y, z = ~Z,
+                      type = "scatter3d",
+                      mode = "lines",
+                      line = list(width = 4)) |>
+      plotly::layout(scene = list(xaxis = list(title = "Longitude (°)"),
+                                  yaxis = list(title = "Latitude (°)"),
+                                  zaxis = list(title = "Height (m)")),
+                     title = id)
+
+    },
+  .progress = TRUE) |>
+  purrr::set_names(mov_sf_linhas$ID |> unique())
+
+plot_3d_inds
