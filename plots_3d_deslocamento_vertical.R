@@ -139,7 +139,8 @@ plot_3d_especies <- purrr::map(
                                   yaxis = list(title = "Latitude (°)"),
                                   zaxis = list(title = "Height (m)")))
 
-    }) |>
+    },
+  .progress = TRUE) |>
   purrr::set_names(mov_sf_linhas$Especie |> unique())
 
 plot_3d_especies
