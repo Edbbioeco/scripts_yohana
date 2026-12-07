@@ -171,6 +171,10 @@ plot_3d_inds <- purrr::map(
   mov_sf_linhas$ID |> unique(),
   \(id){
 
+    especie <- mov_sf_linhas |>
+      dplyr::filter(ID == id) |>
+      dplyr::pull(Especie)
+
     mov_sf_linhas |>
       dplyr::filter(ID == id) |>
       sf::st_coordinates() |>
