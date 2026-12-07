@@ -98,3 +98,17 @@ mov_sf
 
 ggplot() +
   geom_sf(data = mov_sf, aes(color = Especie))
+
+# Mapas 3D ----
+
+## Transformar shapefile de pontos em shapefiles de linhas ----
+
+mov_sf_linhas <- mov_sf |>
+  dplyr::group_by(Especie, ID) |>
+  dplyr::summarise(do_union = FALSE) |>
+  sf::st_cast("LINESTRING")
+
+mov_sf_linhas
+
+ggplot() +
+  geom_sf(data = mov_sf_linhas, aes(color = Especie))
