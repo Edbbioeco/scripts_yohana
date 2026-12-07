@@ -191,7 +191,7 @@ plot_3d_inds <- purrr::map(
       plotly::layout(scene = list(xaxis = list(title = "Longitude (°)"),
                                   yaxis = list(title = "Latitude (°)"),
                                   zaxis = list(title = "Height (m)")),
-                     title = id)
+                     title = paste0("<i>", especie, "</i>: ", id))
 
     },
   .progress = TRUE) |>
