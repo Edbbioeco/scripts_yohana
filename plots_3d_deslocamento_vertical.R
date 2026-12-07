@@ -121,7 +121,7 @@ plot_3d_especies <- purrr::map(
   mov_sf_linhas$Especie |> unique(),
   \(especie){
 
-    mov_sf_linhas |>
+    df <- mov_sf_linhas |>
       dplyr::filter(Especie == especie) |>
       sf::st_coordinates() |>
       tibble::as_tibble() |>
@@ -129,9 +129,20 @@ plot_3d_especies <- purrr::map(
                          dplyr::filter(Especie == especie) |>
                          sf::st_drop_geometry() |>
                          tibble::rowid_to_column(var = "L1"),
-                       by = "L1") |>
+                       by = "L1")
+
+    ids <- df |>
+      dplyr::pull(ID) |>
+      unique() |>
+      stringr::str_sort(numeric = TRUE)
+
+    df |>
       dplyr::group_by(ID) |>
       dplyr::mutate(contagem = dplyr::row_number()) |>
+      dplyr::ungroup() |>
+      dplyr::mutate(ID = ID |>
+                      forcats::fct_relevel(ids)) |>
+      dplyr::arrange(ID) |>
       plotly::plot_ly(x = ~X, y = ~Y, z = ~Z,
                       type = "scatter3d",
                       mode = "lines+text",
