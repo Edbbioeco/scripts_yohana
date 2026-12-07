@@ -192,3 +192,18 @@ plot_3d_inds <- purrr::map(
   purrr::set_names(mov_sf_linhas$ID |> unique())
 
 plot_3d_inds
+
+### Exportar mapas ----
+
+purrr::imap(
+  plot_3d_inds,
+  \(mapa, id){
+
+    htmlwidgets::saveWidget(widget = mapa,
+                            file = paste0("./mapas_3d/",
+                                          id,
+                                          ".html"),
+                            selfcontained = TRUE)
+
+    },
+  .progress = TRUE)
