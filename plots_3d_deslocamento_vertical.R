@@ -112,3 +112,32 @@ mov_sf_linhas
 
 ggplot() +
   geom_sf(data = mov_sf_linhas, aes(color = Especie))
+
+## Criar mapa interativo ----
+
+plot_3d_especies <- purrr::map(
+  mov_sf_linhas$Especie |> unique(),
+  \(especie){
+
+    mov_sf_linhas |>
+      dplyr::filter(Especie == especie) |>
+      sf::st_coordinates() |>
+      tibble::as_tibble() |>
+      dplyr::left_join(mov_sf_linhas |>
+                         dplyr::filter(Especie == especie) |>
+                         sf::st_drop_geometry() |>
+                         tibble::rowid_to_column(var = "L1"),
+                       by = "L1") |>
+      plotly::plot_ly(x = ~X, y = ~Y, z = ~Z,
+                      type = "scatter3d",
+                      mode = "lines",
+                      color = ~ID,
+                      line = list(width = 4)) |>
+      plotly::layout(scene = list(xaxis = list(title = "Longitude (°)"),
+                                  yaxis = list(title = "Latitude (°)"),
+                                  zaxis = list(title = "Height (m)")))
+
+    }) |>
+  purrr::set_names(mov_sf_linhas$Especie |> unique())
+
+plot_3d_especies
