@@ -213,3 +213,11 @@ purrr::imap(
 
     },
   .progress = TRUE)
+
+## Subir mapas para o Google Drive ----
+
+### Criar diretório ----
+
+googledrive::drive_mkdir(name = "mapas_3d",
+                         path = "Artigo pererecas",
+                         overwrite = TRUE)
