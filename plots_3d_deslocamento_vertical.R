@@ -138,7 +138,7 @@ plot_3d_especies <- purrr::map(
       plotly::layout(scene = list(xaxis = list(title = "Longitude (°)"),
                                   yaxis = list(title = "Latitude (°)"),
                                   zaxis = list(title = "Height (m)")),
-                     title = especie)
+                     title = paste0("<i>", especie, "</i>"))
 
     },
   .progress = TRUE) |>
