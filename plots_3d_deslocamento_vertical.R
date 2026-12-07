@@ -113,7 +113,7 @@ mov_sf_linhas
 ggplot() +
   geom_sf(data = mov_sf_linhas, aes(color = Especie))
 
-## Criar mapa interativo ----
+## Mapa interativo por espécie ----
 
 plot_3d_especies <- purrr::map(
   mov_sf_linhas$Especie |> unique(),
