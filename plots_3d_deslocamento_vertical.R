@@ -148,7 +148,7 @@ plot_3d_especies
 
 ### Exportar mapas ----
 
-dir.create("./mapas_3d")
+dir.create("./mapas_3d", recursive = TRUE)
 
 purrr::imap(
   plot_3d_especies,
