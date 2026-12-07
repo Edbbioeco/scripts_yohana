@@ -201,9 +201,15 @@ plot_3d_inds <- purrr::map(
                          sf::st_drop_geometry() |>
                          tibble::rowid_to_column(var = "L1"),
                        by = "L1") |>
+      dplyr::mutate(contagem = dplyr::row_number()) |>
       plotly::plot_ly(x = ~X, y = ~Y, z = ~Z,
                       type = "scatter3d",
-                      mode = "lines",
+                      mode = "lines+text",
+                      color = ~ID,
+                      text = ~contagem,
+                      textposition = "top center",
+                      textfont = list(size = 10),
+                      hoverinfo = "text",
                       line = list(width = 4)) |>
       plotly::layout(scene = list(xaxis = list(title = "Longitude (°)"),
                                   yaxis = list(title = "Latitude (°)"),
