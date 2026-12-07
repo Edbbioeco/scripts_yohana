@@ -143,3 +143,20 @@ plot_3d_especies <- purrr::map(
   purrr::set_names(mov_sf_linhas$Especie |> unique())
 
 plot_3d_especies
+
+### Exportar mapas ----
+
+dir.create("./mapas_3d")
+
+purrr::imap(
+  plot_3d_especies,
+  \(mapa, especie){
+
+    htmlwidgets::saveWidget(widget = mapa,
+                            file = paste0("./mapas_3d/",
+                                          especie,
+                                          ".html"),
+                            selfcontained = TRUE)
+
+    },
+  .progress = TRUE)
