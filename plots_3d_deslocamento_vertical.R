@@ -221,3 +221,18 @@ purrr::imap(
 googledrive::drive_mkdir(name = "mapas_3d",
                          path = "Artigo pererecas",
                          overwrite = TRUE)
+
+### Exportar os arquivos ----
+
+purrr::map(
+  list.files(path = "./mapas_3d/",
+             full.names = TRUE),
+  \(arquivo){
+
+    arquivo |>
+      googledrive::drive_upload(path = "Artigo pererecas/mapas_3d",
+                                name = arquivo |> basename(),
+                                overwrite = TRUE)
+
+    },
+  .progress = TRUE)
