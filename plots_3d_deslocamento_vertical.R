@@ -115,6 +115,8 @@ ggplot() +
 
 ## Mapa interativo por espécie ----
 
+### Criar mapas ----
+
 plot_3d_especies <- purrr::map(
   mov_sf_linhas$Especie |> unique(),
   \(especie){
