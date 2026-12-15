@@ -53,7 +53,7 @@ ggplot() +
 ### Importando ----
 
 camp_sim <- geobr::read_municipality(year = 2019) |>
-  dplyr::filter(name_muni == "Campina Do Simão")
+  dplyr::filter(name_muni == "Campina do Simão")
 
 ### Visualizando ----
 
