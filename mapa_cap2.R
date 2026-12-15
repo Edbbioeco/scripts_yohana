@@ -160,13 +160,8 @@ mapa_principal
 
 ## Inset map ----
 
-cowplot::ggdraw(mapa3) +
-  cowplot::draw_plot(mapa1,
-                     x = 0.57,
-                     y = 0.69,
-                     height = 0.3,
-                     width = 0.3) +
-  cowplot::draw_plot(mapa2,
+cowplot::ggdraw(mapa_principal) +
+  cowplot::draw_plot(insetmap,
                      x = 0.17,
                      y = 0.19,
                      height = 0.25,
