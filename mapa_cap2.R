@@ -162,7 +162,7 @@ mapa_principal <- ggplot() +
                                "ESEC Municipal Capivara", "Sampling locality")) +
   coord_sf(expand = FALSE,
            xlim = c(-51.85547, -51.81153),
-           ylim = c(-25.10551, -25.05574),
+           ylim = c(-25.11551, -25.06),
            label_graticule = "NWSE") +
   scale_x_continuous(breaks = seq(-51.85, -51.81458, 0.01)) +
   guides(fill = guide_legend(override.aes = list(alpha = 1))) +
