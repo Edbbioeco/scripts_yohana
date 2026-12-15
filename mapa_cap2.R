@@ -192,3 +192,9 @@ cowplot::ggdraw(mapa_principal) +
 
 ggsave(filename = "mapa_cap2.png",
        height = 12, width = 16)
+
+## Exportar para o Google Drive ----
+
+### Ativar Google Drive ----
+
+googledrive::drive_auth("edson.nilton@ufpe.br")
