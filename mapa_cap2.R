@@ -119,44 +119,6 @@ insetmap <- ggplot(data = br) +
 
 insetmap
 
-
-## Mapa 1 ----
-
-mapa1 <- ggplot() +
-  geom_sf(data = br, fill = "white",
-          color = "black", linewidth = 0.5) +
-  geom_sf(data = parana, fill = "grey",
-          color = "black", linewidth = 0.5) +
-  geom_sf(data = camp_sim, fill = "forestgreen",
-          color = "darkgreen", linewidth = 0.5) +
-  scale_fill_manual(values = c("Brazil" = "white",
-                               "Paraná" = "grey",
-                               "Campina do Simão" = "forestgreen"),
-                    breaks = c("Brazil", "Paraná", "Campina do Simão")) +
-  labs(fill = NULL) +
-  theme_void()
-
-mapa1
-
-## Mapa 2 ----
-
-mapa2 <- ggplot() +
-  geom_sf(data = br, fill = "white",
-          color = "black", linewidth = 0.5) +
-  geom_sf(data = parana, fill = "grey",
-          color = "black", linewidth = 0.5) +
-  geom_sf(data = camp_sim, fill = "forestgreen",
-          color = "darkgreen", linewidth = 0.5) +
-  geom_sf(data = uc_capivara, color = "red", fill = NA, linewidth = 1) +
-  coord_sf(xlim = c(-51.8951, -51.6376),
-           ylim = c(-25.23296, -24.9872),
-           label_graticule = "NWS") +
-  scale_x_continuous(breaks = seq(-51.8951, -51.6376, 0.1)) +
-  labs(fill = NULL) +
-  theme_void()
-
-mapa2
-
 ## Mapa 3 ----
 
 mapa3 <- ggplot() +
