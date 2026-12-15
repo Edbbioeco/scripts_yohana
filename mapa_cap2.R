@@ -115,7 +115,11 @@ insetmap <- ggplot(data = br) +
                             sf::st_bbox() %>%
                             .[c("xmin", "xmax", "ymin", "ymax")],
                           to = c(-45, -45 + 0.2575 * 45,
-                                 -30, -30 + 0.24572 * 45))
+                                 -30, -30 + 0.24572 * 45),
+                          colour = "red",
+                          linewidth = 1,
+                          proj.fill = alpha(colour = "red",
+                                            alpha = 0.5))
 
 insetmap
 
