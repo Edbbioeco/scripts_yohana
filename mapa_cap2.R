@@ -95,6 +95,10 @@ ggplot() +
 
 ## Pontos de coleta ----
 
+### Autenticar Google Drive ----
+
+googledrive::drive_auth(email = "edsonbbiologia@gmail.com")
+
 ### Lista de arquivos ----
 
 arquivos <- list.files(pattern = "^Dados ")
