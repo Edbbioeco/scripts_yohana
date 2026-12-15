@@ -162,10 +162,10 @@ mapa_principal
 
 cowplot::ggdraw(mapa_principal) +
   cowplot::draw_plot(insetmap,
-                     x = 0.17,
-                     y = 0.19,
-                     height = 0.25,
-                     width = 0.25)
+                     x = 0.2,
+                     y = 0.09,
+                     height = 0.35,
+                     width = 0.35)
 
 ggsave(filename = "mapa_cap2.png",
        height = 14, width = 16)
