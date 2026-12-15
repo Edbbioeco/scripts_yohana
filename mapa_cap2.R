@@ -10,13 +10,13 @@ library(terra)
 
 library(tidyterra)
 
-library(googledrive)
-
 library(ggspatial)
 
 library(cowplot)
 
 library(patchwork)
+
+library(googledrive)
 
 # Dados -----
 
