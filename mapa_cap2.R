@@ -95,6 +95,31 @@ ggplot() +
 
 # Mapa ----
 
+## insetmap ----
+
+insetmap <- ggplot(data = br) +
+  geom_sf(fill = "white",
+          color = "black", linewidth = 0.5) +
+  geom_sf(data = parana, fill = "grey",
+          color = "black", linewidth = 0.5) +
+  geom_sf(data = camp_sim, fill = "forestgreen",
+          color = "darkgreen", linewidth = 0.5) +
+  scale_fill_manual(values = c("Brazil" = "white",
+                               "Paraná" = "grey",
+                               "Campina do Simão" = "forestgreen"),
+                    breaks = c("Brazil", "Paraná", "Campina do Simão")) +
+  geom_sf(data = uc_capivara, color = "red", fill = NA, linewidth = 1) +
+  labs(fill = NULL) +
+  theme_void() +
+  ggmagnify::geom_magnify(from = uc_capivara |>
+                            sf::st_bbox() %>%
+                            .[c("xmin", "xmax", "ymin", "ymax")],
+                          to = c(-42, -42 + 0.03226 * 250,
+                                 -30, -30 + 0.04021 * 250))
+
+insetmap
+
+
 ## Mapa 1 ----
 
 mapa1 <- ggplot() +
