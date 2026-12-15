@@ -121,7 +121,7 @@ insetmap
 
 ## Mapa 3 ----
 
-mapa3 <- ggplot() +
+mapa_principal <- ggplot() +
   geom_sf(data = br, aes(fill = "Brazil"),
           color = "black", linewidth = 1) +
   geom_sf(data = parana, aes(fill = "Paraná"),
@@ -131,8 +131,6 @@ mapa3 <- ggplot() +
   tidyterra::geom_spatraster_rgb(data = img_sat) +
   geom_sf(data = uc_capivara, aes(fill = "ESEC Municipal Capivara"),
           color = "red", linewidth = 1) +
-  geom_sf(data = pontos_coleta, aes(fill = "Sampling locality"),
-          color = "black", shape = 21, size = 7.5, stroke = 1) +
   scale_fill_manual(values = c("Brazil" = "white",
                                "Paraná" = "grey",
                                "Campina do Simão" = "forestgreen",
@@ -158,7 +156,7 @@ mapa3 <- ggplot() +
         legend.text = element_text(color = "black", size = 20),
         legend.position = "bottom")
 
-mapa3
+mapa_principal
 
 ## Inset map ----
 
