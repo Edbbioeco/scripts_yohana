@@ -10,7 +10,7 @@ library(terra)
 
 library(tidyterra)
 
-library(ggview)
+library(googledrive)
 
 library(ggspatial)
 
