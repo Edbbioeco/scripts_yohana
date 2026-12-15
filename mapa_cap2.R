@@ -128,8 +128,7 @@ mapa2 <- ggplot() +
            label_graticule = "NWS") +
   scale_x_continuous(breaks = seq(-51.8951, -51.6376, 0.1)) +
   labs(fill = NULL) +
-  theme_void() +
-  ggview::canvas(height = 10, width = 9.5)
+  theme_void()
 
 mapa2
 
