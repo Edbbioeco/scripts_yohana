@@ -150,7 +150,7 @@ mapa_principal <- ggplot() +
           color = "black", linewidth = 1) +
   geom_sf(data = camp_sim, aes(fill = "Campina do Simão"),
           color = "darkgreen", linewidth = 1) +
-  tidyterra::geom_spatraster_rgb(data = img_sat) +
+  tidyterra::geom_spatraster_rgb(data = img_sat_crop) +
   geom_sf(data = uc_capivara, aes(fill = "ESEC Municipal Capivara"),
           color = "red", linewidth = 1) +
   scale_fill_manual(values = c("Brazil" = "white",
