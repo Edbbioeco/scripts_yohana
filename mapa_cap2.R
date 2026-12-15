@@ -109,8 +109,7 @@ mapa1 <- ggplot() +
                                "Campina do Simão" = "forestgreen"),
                     breaks = c("Brazil", "Paraná", "Campina do Simão")) +
   labs(fill = NULL) +
-  theme_void() +
-  ggview::canvas(height = 10, width = 10)
+  theme_void()
 
 mapa1
 
