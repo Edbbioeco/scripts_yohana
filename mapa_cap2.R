@@ -198,3 +198,10 @@ ggsave(filename = "mapa_cap2.png",
 ### Ativar Google Drive ----
 
 googledrive::drive_auth("edson.nilton@ufpe.br")
+
+### Exportar mapa ----
+
+googledrive::drive_upload(media = "mapa_cap2.png",
+                          path = "Artigo pererecas",
+                          name = "mapa_cap2.png",
+                          overwrite = TRUE)
