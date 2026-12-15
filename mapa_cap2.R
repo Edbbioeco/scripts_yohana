@@ -165,8 +165,7 @@ cowplot::ggdraw(mapa_principal) +
                      x = 0.17,
                      y = 0.19,
                      height = 0.25,
-                     width = 0.25) +
-  ggview::canvas(height = 14, width = 16)
+                     width = 0.25)
 
 ggsave(filename = "mapa_cap2.png",
        height = 14, width = 16)
