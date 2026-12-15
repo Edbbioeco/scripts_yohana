@@ -111,11 +111,11 @@ insetmap <- ggplot(data = br) +
   geom_sf(data = uc_capivara, color = "red", fill = NA, linewidth = 1) +
   labs(fill = NULL) +
   theme_void() +
-  ggmagnify::geom_magnify(from = uc_capivara |>
+  ggmagnify::geom_magnify(from = camp_sim |>
                             sf::st_bbox() %>%
                             .[c("xmin", "xmax", "ymin", "ymax")],
-                          to = c(-42, -42 + 0.03226 * 250,
-                                 -30, -30 + 0.04021 * 250))
+                          to = c(-45, -45 + 0.2575 * 45,
+                                 -30, -30 + 0.24572 * 45))
 
 insetmap
 
