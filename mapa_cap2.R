@@ -145,11 +145,11 @@ insetmap
 
 mapa_principal <- ggplot() +
   geom_sf(data = br, aes(fill = "Brazil"),
-          color = "black", linewidth = 1) +
+          color = "black", linewidth = 1, alpha = 0) +
   geom_sf(data = parana, aes(fill = "Paraná"),
-          color = "black", linewidth = 1) +
+          color = "black", linewidth = 1, alpha = 0) +
   geom_sf(data = camp_sim, aes(fill = "Campina do Simão"),
-          color = "darkgreen", linewidth = 1) +
+          color = "darkgreen", linewidth = 1, alpha = 0) +
   tidyterra::geom_spatraster_rgb(data = img_sat_crop) +
   geom_sf(data = uc_capivara, aes(fill = "ESEC Municipal Capivara"),
           color = "red", linewidth = 1) +
@@ -165,6 +165,7 @@ mapa_principal <- ggplot() +
            ylim = c(-25.10551, -25.05574),
            label_graticule = "NWSE") +
   scale_x_continuous(breaks = seq(-51.85, -51.81458, 0.01)) +
+  guides(fill = guide_legend(override.aes = list(alpha = 1))) +
   ggspatial::annotation_scale(text_cex = 1.5,
                               text_face = "bold",
                               text_col = "gold",
