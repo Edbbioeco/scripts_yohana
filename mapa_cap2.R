@@ -181,7 +181,7 @@ mapa_principal <- ggplot() +
 
 mapa_principal
 
-## Inset map ----
+## Mapa final ----
 
 cowplot::ggdraw(mapa_principal) +
   cowplot::draw_plot(insetmap,
