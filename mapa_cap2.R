@@ -168,7 +168,7 @@ mapa_principal <- ggplot() +
   guides(fill = guide_legend(override.aes = list(alpha = 1))) +
   ggspatial::annotation_scale(text_cex = 1.5,
                               text_face = "bold",
-                              text_col = "gold",
+                              text_col = "black",
                               bar_cols = c("black", "gold"),
                               height = unit(0.5, "cm")) +
   labs(fill = NULL) +
