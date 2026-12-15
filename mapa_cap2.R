@@ -93,6 +93,24 @@ ggplot() +
   tidyterra::geom_spatraster_rgb(data = img_sat) +
   geom_sf(data = uc_capivara, color = "red", fill = NA, linewidth = 1)
 
+### Recortar ----
+
+img_sat_crop <- img_sat |>
+  terra::crop(uc_capivara |>
+                dplyr::summarise(do.union = FALSE) |>
+                sf::st_union() |>
+                sf::st_as_sf()) |>
+  terra::mask(uc_capivara |>
+                dplyr::summarise(do.union = FALSE) |>
+                sf::st_union() |>
+                sf::st_as_sf())
+
+img_sat_crop
+
+ggplot() +
+  tidyterra::geom_spatraster_rgb(data = img_sat_crop) +
+  geom_sf(data = uc_capivara, color = "red", fill = NA, linewidth = 1)
+
 # Mapa ----
 
 ## insetmap ----
