@@ -185,7 +185,7 @@ mapa_principal
 
 cowplot::ggdraw(mapa_principal) +
   cowplot::draw_plot(insetmap,
-                     x = 0.2,
+                     x = 0.225,
                      y = 0.09,
                      height = 0.35,
                      width = 0.35)
