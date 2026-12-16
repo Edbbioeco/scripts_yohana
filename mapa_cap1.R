@@ -16,6 +16,8 @@ library(ggspatial)
 
 library(patchwork)
 
+library(googledrive)
+
 # Dados -----
 
 ## Brasil ----
