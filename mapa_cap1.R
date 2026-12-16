@@ -187,3 +187,9 @@ mapa3
 
 ggsave(filename = "mapa_cap1.png",
        height = 14, width = 16)
+
+## Exportar para o Google Drive ----
+
+### Autenticar Google Drive ----
+
+googledrive::drive_auth("edson.nilton@ufpe.br")
