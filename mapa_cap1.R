@@ -125,8 +125,7 @@ mapa1 <- ggplot() +
   theme(axis.text = element_text(color = "black", size = 20),
         axis.title = element_text(color = "black", size = 20),
         legend.text = element_text(color = "black", size = 20),
-        legend.position = "none") +
-  ggview::canvas(height = 10, width = 10)
+        legend.position = "none")
 
 mapa1
 
