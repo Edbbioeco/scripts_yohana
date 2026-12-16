@@ -12,8 +12,6 @@ library(terra)
 
 library(tidyterra)
 
-library(ggview)
-
 library(ggspatial)
 
 library(patchwork)
