@@ -163,8 +163,6 @@ mapa2
 mapa3 <- ggplot() +
   tidyterra::geom_spatraster_rgb(data = img_sat) +
   geom_sf(data = uc_capivara, color = "red", fill = NA, linewidth = 1) +
-  geom_sf(data = pontos_coleta, aes(fill = "Sampling locality"),
-          color = "black", shape = 21, size = 7.5, stroke = 1) +
   coord_sf(expand = FALSE, label_graticule = "NES") +
   scale_fill_manual(values = c("gold")) +
   labs(fill = NULL) +
