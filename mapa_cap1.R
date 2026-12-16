@@ -12,8 +12,6 @@ library(terra)
 
 library(tidyterra)
 
-library(parzer)
-
 library(ggview)
 
 library(ggspatial)
