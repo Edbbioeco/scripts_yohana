@@ -185,8 +185,7 @@ mapa3
 
 ((mapa1 / mapa2) | mapa3) +
   patchwork::plot_layout(guides = "collect") &
-  theme(legend.position = "bottom") &
-  ggview::canvas(height = 14, width = 16)
+  theme(legend.position = "bottom")
 
 ggsave(filename = "mapa_cap1.png",
        height = 14, width = 16)
