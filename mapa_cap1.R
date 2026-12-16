@@ -193,3 +193,10 @@ ggsave(filename = "mapa_cap1.png",
 ### Autenticar Google Drive ----
 
 googledrive::drive_auth("edson.nilton@ufpe.br")
+
+### Subir para o Google Drive ----
+
+googledrive::drive_upload(media = "mapa_cap1.png",
+                          path = Sys.getenv("pasta_artigo_rhinella"),
+                          name = "mapa_cap1.png",
+                          overwrite = TRUE)
