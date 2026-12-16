@@ -177,8 +177,7 @@ mapa3 <- ggplot() +
         axis.title = element_text(color = "black", size = 20),
         plot.margin = grid::unit(c(0, 0, 0, 0), "cm"),
         legend.text = element_text(color = "black", size = 20),
-        legend.position = "bottom") +
-  ggview::canvas(height = 10, width = 10)
+        legend.position = "bottom")
 
 mapa3
 
