@@ -89,7 +89,7 @@ ggplot(data = uso_trat,
   geom_col() +
   ggimage::geom_image(data = imagens_sps,
                       aes(x, y, image = sps),
-                      size = 0.35) +
+                      size = 0.2) +
   tidytext::scale_y_reordered() +
   facet_wrap(~Espécie, scales = "free_y") +
   labs(y = "Resting habitat",
