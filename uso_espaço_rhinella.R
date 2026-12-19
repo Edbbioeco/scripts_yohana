@@ -84,25 +84,38 @@ imagens_sps
 
 ## Gráfico ----
 
-ggplot(data = uso_trat,
-                aes(`Número de indivíduos`, Habitat)) +
-  geom_col(width = 0.5) +
-  ggimage::geom_image(data = imagens_sps,
-                      aes(x, y, image = sps),
-                      size = 0.225) +
-  tidytext::scale_y_reordered() +
-  facet_wrap(~Espécie, scales = "free_y") +
-  labs(y = "Resting habitat",
-                x = "Count of individuals") +
-  scale_x_continuous(breaks = seq(0, 9, 1),
-                              limits = c(0, 9)) +
-  theme_bw() +
-  theme(axis.text = element_text(color = "black", size = 20),
-                 axis.title = element_text(color = "black", size = 20),
-                 strip.text = element_text(color = "black", size = 20,
-                                                    face = "italic"),
-                 strip.background = element_rect(color = "black", linewidth = 1),
-                 panel.background = element_rect(color = "black", linewidth = 1))
+purrr::map(
+  uso_trat$Espécie |> unique(),
+  \(especie){
+
+    ggplot(data = uso_trat |>
+             dplyr::filter(Espécie == especie),
+           aes(`Número de indivíduos`, Habitat)) +
+      geom_col(width = 0.5) +
+      ggimage::geom_image(data = imagens_sps |>
+                            dplyr::filter(Espécie == especie),
+                          aes(x, y, image = sps),
+                          size = 0.225) +
+      tidytext::scale_y_reordered() +
+      facet_wrap(~Espécie, scales = "free_y") +
+      labs(y = "Resting habitat",
+           x = "Count of individuals") +
+      scale_x_continuous(breaks = seq(0, 9, 1),
+                         limits = c(0, 9)) +
+      theme_bw() +
+      theme(axis.text = element_text(color = "black", size = 20),
+            axis.title = element_text(color = "black", size = 20),
+            strip.text = element_text(color = "black", size = 20,
+                                      face = "italic"),
+            strip.background = element_rect(color = "black", linewidth = 1),
+            panel.background = element_rect(color = "black", linewidth = 1))
+
+    },
+  .progress = TRUE) |>
+  purrr::set_names(uso_trat$Espécie |> unique()) |>
+  patchwork::wrap_plots() +
+  patchwork::plot_annotation(tag_levels = "A") &
+  theme(plot.tag = element_text(size = 35, face = "bold"))
 
 ggsave(filename = "uso_habitat_especies.png",
        height = 12, width = 16)
