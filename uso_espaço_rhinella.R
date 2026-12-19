@@ -86,7 +86,7 @@ imagens_sps
 
 ggplot(data = uso_trat,
                 aes(`Número de indivíduos`, Habitat)) +
-  geom_col() +
+  geom_col(width = 0.5) +
   ggimage::geom_image(data = imagens_sps,
                       aes(x, y, image = sps),
                       size = 0.2) +
