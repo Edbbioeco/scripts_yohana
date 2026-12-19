@@ -51,31 +51,20 @@ uso_trat <- uso |>
     Espécie) |>
       forcats::fct_relevel(c("Rhinella crucifer",
                              "Rhinella icterica")),
-                Habitat = dplyr::case_match(
-
-                  Habitat,
-                  "Árvore" ~ "Tree",
-                  "Bambu" ~ "Bamboo",
-                  "Borda de brejo" ~ "Marsh edge",
-                  "Chão" ~ "Clean ground",
-                  "Embaixo da serrapilheira" ~ "Under leaflitter",
-                  "Embaixo de tronco" ~ "Under fallen tree",
-                  "Enterrado" ~ "Buried",
-                  "Toca no solo" ~ "Burrowed in the ground"
-
-                  ) |>
-      forcats::fct_relevel(c(
-
-        "Buried",
-        "Burrowed in the ground",
-        "Clean ground",
-        "Under leaflitter",
-        "Under fallen tree",
-        "Tree",
-        "Bamboo",
-        "Marsh edge"
-
-        ))) |>
+    Habitat = dplyr::case_match(
+      Habitat,
+      "Árvore" ~ "Tree",
+      "Bambu" ~ "Bamboo",
+      "Borda de brejo" ~ "Marsh edge",
+      "Chão" ~ "Clean ground",
+      "Embaixo da serrapilheira" ~ "Under leaflitter",
+      "Embaixo de tronco" ~ "Under fallen tree",
+      "Enterrado" ~ "Buried",
+      "Toca no solo" ~ "Burrowed in the ground"
+    ) |>
+      tidytext::reorder_within(by = `Número de indivíduos`,
+                               within = Espécie,
+                               fun = sum)) |>
   as.data.frame()
 
 uso_trat
