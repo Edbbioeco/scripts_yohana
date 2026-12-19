@@ -54,14 +54,14 @@ uso_trat <- uso |>
                              "Rhinella icterica")),
     Habitat = dplyr::case_match(
       Habitat,
-      "Árvore" ~ "Tree",
-      "Bambu" ~ "Bamboo",
-      "Borda de brejo" ~ "Marsh edge",
-      "Chão" ~ "Clean ground",
-      "Embaixo da serrapilheira" ~ "Under leaflitter",
-      "Embaixo de tronco" ~ "Under fallen tree",
-      "Enterrado" ~ "Buried",
-      "Toca no solo" ~ "Burrowed in the ground"
+      "Árvore" ~ "TRE",
+      "Bambu" ~ "BMB",
+      "Borda de brejo" ~ "MED",
+      "Chão" ~ "CGD",
+      "Embaixo da serrapilheira" ~ "ULL",
+      "Embaixo de tronco" ~ "UFT",
+      "Enterrado" ~ "BRD",
+      "Toca no solo" ~ "BIG"
     ) |>
       tidytext::reorder_within(by = `Número de indivíduos`,
                                within = Espécie,
