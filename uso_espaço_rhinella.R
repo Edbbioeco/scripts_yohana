@@ -45,6 +45,7 @@ uso_trat <- uso |>
                       values_to = "Presença") |>
   dplyr::summarise(`Número de indivíduos` = Presença |> sum(),
                    .by = c(Espécie, Habitat)) |>
+  dplyr::filter(`Número de indivíduos` > 0) |>
   dplyr::mutate(Espécie = dplyr::if_else(
     Espécie |> stringr::str_detect("americanus"),
     "Odontophrynus asper",
