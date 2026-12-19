@@ -73,7 +73,7 @@ uso_trat
 ## Imagens transparentes ----
 
 imagens_sps <- tibble::tibble(x = 6,
-                              y = 2.75,
+                              y = 1.15,
                               sps = paste0(c("Rhinella icterica",
                                              "Rhinella crucifer"),
                                            ".png"),
