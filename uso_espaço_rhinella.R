@@ -6,6 +6,8 @@ library(readxl)
 
 library(tidyverse)
 
+library(tidytext)
+
 library(ggimage)
 
 library(patchwork)
