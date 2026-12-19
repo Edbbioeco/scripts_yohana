@@ -20,9 +20,9 @@ caminho <- Sys.getenv("pasta_artigo_rhinella") |>
   googledrive::drive_get() |>
   googledrive::drive_ls() |>
   dplyr::filter(name |> stringr::str_detect("Uso do")) |>
-  dplyr::pull(name) |>
+  dplyr::slice(1) |>
   (\(x) googledrive::drive_download(file = x,
-                                    path = paste0("./", x),
+                                    path = paste0("./", x$name),
                                     overwrite = TRUE))() |>
   dplyr::pull(local_path)
 
