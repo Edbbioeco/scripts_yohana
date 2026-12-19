@@ -8,7 +8,7 @@ library(tidyverse)
 
 library(ggimage)
 
-library(ggview)
+library(patchwork)
 
 # Dados ----
 
