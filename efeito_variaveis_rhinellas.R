@@ -437,7 +437,6 @@ purrr::map(
   patchwork::plot_layout(guides = "collect") +
   patchwork::plot_annotation(tag_levels = "A") &
   theme(plot.tag = element_text(color = "black", size = 35, face = "bold"),
-        plot.tag.position = "top",
         legend.position = "bottom")
 
 ggsave(filename = "multicolinearidade_morf_rhinella.png",
