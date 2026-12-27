@@ -120,7 +120,7 @@ purrr::map(
   theme(plot.tag = element_text(size = 35, face = "bold"))
 
 ggsave(filename = "uso_habitat_especies.png",
-       height = 12, width = 16)
+       height = 12, width = 20)
 
 "uso_habitat_especies.png" |>
   googledrive::drive_upload(media = _,
