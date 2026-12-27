@@ -123,6 +123,6 @@ ggsave(filename = "uso_habitat_especies.png",
        height = 12, width = 20)
 
 "uso_habitat_especies.png" |>
-  googledrive::drive_upload(media = _,
+  googledrive::drive_upload(path = Sys.getenv("pasta_artigo_rhinella"),
                             name = "uso_habitat_especies.png",
                             overwrite = TRUE)
